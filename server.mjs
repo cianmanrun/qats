@@ -103,5 +103,5 @@ createServer(async (request, response) => {
   }
   createReadStream(file).pipe(response);
 }).listen(port, host, () => {
-  console.log(`sats local frontend: http://${host}:${port}/`);
+  console.log(`qats local frontend: http://${host}:${port}/`);
 });
