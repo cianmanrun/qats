@@ -1,5 +1,5 @@
 {
-  "name": "sats-model-local",
+  "name": "qats-model-local",
   "private": true,
   "type": "module",
   "scripts": {
