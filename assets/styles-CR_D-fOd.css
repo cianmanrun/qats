@@ -38,3 +38,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid #50F8
 .main svg[viewBox="0 0 1150 150"] rect:nth-of-type(n+49):nth-of-type(-n+56){fill:#20381B!important;stroke:#466E3A!important}
 .main svg[viewBox="0 0 1150 150"] text{fill:#F1F4EF!important}
 .main svg[viewBox="0 0 1150 150"] text:nth-of-type(3){fill:#0D0C0C!important;font-weight:700}
+
+.hdr{height:auto;min-height:35px;flex-wrap:wrap;gap:4px 10px}.hdr-left{flex-wrap:wrap}.hdr qats-address{max-width:100%;display:inline-block;font-size:12px;line-height:18px}
+@media(max-width:900px){.hdr{padding:6px 8px}.hdr-left{max-width:100%}.hdr-nav{flex-wrap:wrap}.hdr-left qats-address{max-width:calc(100vw - 60px)}.side{position:static;width:auto;height:auto}.body{min-width:0}html.front,html.front body{height:auto;overflow:auto}}
