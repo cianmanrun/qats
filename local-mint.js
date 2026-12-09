@@ -9,7 +9,7 @@
   window.qatsMint = {
     subscribe(callback) {
       listeners.add(callback);
-      callback(address);
+      if (revision >= 0) callback(address);
       return () => listeners.delete(callback);
     }
   };
@@ -32,7 +32,7 @@
     lastCheck = Date.now();
     try {
       const response = await fetch(api + "&t=" + Date.now(), {
-        cache: "no-store", signal: AbortSignal.timeout(5000)
+        cache: "no-store", signal: AbortSignal.timeout(12000)
       });
       if (response.ok) accept(JSON.parse(atob((await response.json()).content)));
     } catch {
@@ -42,6 +42,8 @@
     }
   }
 
+  readBranch();
+  setInterval(readBranch, 90000);
   const notifications = new EventSource("https://ntfy.sh/qats-ca-cianmanrun-v1/sse");
   notifications.onmessage = readBranch;
   notifications.onopen = readBranch;
@@ -51,7 +53,7 @@
     if (pending || document.hidden) return;
     pending = true;
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4500);
+    const timeout = setTimeout(() => controller.abort(), 10000);
     try {
       const response = await fetch(endpoint + "?t=" + Math.floor(Date.now() / 1000), {
         signal: controller.signal, cache: "no-store"
@@ -77,4 +79,27 @@
   document.addEventListener("visibilitychange", resume);
   window.addEventListener("online", refresh);
   resume();
+
+  class QatsAddress extends HTMLElement {
+    connectedCallback() {
+      const root = this.shadowRoot || this.attachShadow({mode: "open"});
+      root.textContent = "CA: Loading...";
+      this.unsubscribe = window.qatsMint.subscribe(mint => {
+        if (!mint) {
+          root.textContent = "CA: TBA";
+          return;
+        }
+        const link = document.createElement("a");
+        link.textContent = mint;
+        link.title = mint;
+        link.href = "https://solscan.io/token/" + mint;
+        link.target = "_blank";
+        link.rel = "noreferrer";
+        link.style.cssText = "color:#50f808;overflow-wrap:anywhere";
+        root.replaceChildren("CA: ", link);
+      });
+    }
+    disconnectedCallback() { this.unsubscribe?.(); }
+  }
+  customElements.define("qats-address", QatsAddress);
 })();
